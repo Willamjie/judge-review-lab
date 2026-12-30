@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Junjie Wang, Independent Researcher. Research on evaluating language models under limited human review. Try an interactive comparison on four fictional library questions.">
+<meta name="color-scheme" content="light">
+<title>Junjie Wang — Independent Researcher</title>
+<style>
+:root{--ink:#152e35;--teal:#006963;--muted:#506767;--paper:#faf9f5;--line:#cbd5d1;--warm:#a54729;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+main,header,footer{max-width:1120px;padding:0 44px;margin:auto}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #dc7822;outline-offset:4px}
+header>nav,footer>div,.toolbar,.resulthead,.info{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.wordmark svg{width:30px;height:30px}
+.links{display:flex;gap:22px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;padding:clamp(40px,6vw,80px) 0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.048em;line-height:1.06}
+h1{font-size:clamp(58px,7vw,88px)}
+h2{font-size:clamp(36px,4.2vw,52px)}
+.position{color:var(--teal);font:italic 23px/1.4 var(--serif);margin:4px 0 16px}
+.bio{max-width:535px;font-size:18px;color:#324e52}
+.email{display:inline-block;margin-top:20px;font-weight:550}
+.art{width:100%;height:auto}
+.lab{border-top:1px solid var(--line);padding:36px 0 12px}
+.eyebrow{font:600 12px/1.5 var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.eyebrow:before{content:"";width:9px;height:9px;background:var(--teal);border-radius:100%}
+.lead{max-width:745px;margin:12px 0 24px;color:var(--muted);font-size:17px}
+.board{border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden}
+.toolbar{padding:16px 23px;background:#f1f4f0;border-bottom:1px solid var(--line);gap:10px}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{border:1px solid var(--line);border-radius:6px;padding:7px 12px;background:white}
+button:hover{border-color:var(--teal)}
+.reset{border:none;background:transparent;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+label{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:15px;font-weight:550}
+input{accent-color:var(--teal);width:18px;height:18px;margin:0}
+.panes{display:grid;grid-template-columns:1.55fr 1fr}
+.panel{padding:23px}
+h3{font-size:17px;letter-spacing:-.02em}
+.small{font-size:14px;color:var(--muted)}
+.panel p{margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th{text-align:left;font-weight:550}
+thead th{font-size:12px;color:var(--muted)}
+th,td{padding:10px 0;border-bottom:1px solid #e0e6e2}
+td,th:not(:first-child){text-align:center}
+td{font:15px var(--mono);letter-spacing:.12em}
+td:last-child{width:127px;letter-spacing:0}
+tbody tr:last-child>*{border:0}
+.field{border:1px solid transparent;padding:0;margin:0 2px;width:35px;height:37px;font:600 15px var(--mono);color:var(--teal);background:#e0f1ec}
+.field[data-bit="0"]{background:#fbe9e0;color:var(--warm)}
+.field[data-bit="?"]{background:#fff;color:var(--muted);border:1px dashed #758785}
+.field:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.readout{background:#113f42;color:white;padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.readout .small{color:#c3ded8}
+.resulthead{font-size:14px;gap:8px}
+#verdict{background:#c7f2de;color:#123e38;border-radius:5px;padding:4px 9px;font-weight:600}
+#verdict[data-state=defer]{background:#ffdeb7;color:#73310c}
+#verdict[data-state=retain]{background:#d8e4ff;color:#223a67}
+#range{font:46px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.scale{position:relative;margin:12px 9px 32px;height:2px;background:#739997}
+#band{position:absolute;height:6px;top:-2px;background:#9de9c9;border-radius:5px}
+#band:before,#band:after{content:"";background:#fff;border:3px solid #75d6ac;width:8px;height:8px;position:absolute;border-radius:50%;top:-4px;left:-7px}
+#band:after{left:auto;right:-7px}
+.tick{position:absolute;top:-4px;width:1px;height:10px;background:#9abbb6}
+.tick:nth-child(5){height:20px;top:-9px;background:white}
+.tick span{position:absolute;top:15px;left:50%;transform:translateX(-50%);font:12px var(--mono);color:#e0f5eb}
+.tick:nth-child(5) span{top:20px}
+.info{font-size:14px;color:var(--muted);margin-top:16px}
+details{margin-top:18px;border-top:1px solid var(--line);padding:20px 0;max-width:100%}
+summary{cursor:pointer;font-weight:600}
+details p{max-width:780px;margin-top:12px;color:#324e52}
+footer>div{margin-top:20px;border-top:1px solid var(--line);padding:25px 0 42px;color:var(--muted);font-size:14px}
+@media(max-width:880px){.panes{grid-template-columns:1fr}.readout{display:grid;grid-template-columns:1fr 1fr;align-items:center}.resulthead,.readout p{grid-column:1/-1}.scale{margin-top:25px}.intro{grid-template-columns:1.5fr 1fr}.bio{font-size:16px}}
+@media(max-width:680px){main,header,footer{padding:0 20px}.intro{display:block;padding:38px 0}.art{display:none}nav{padding:14px 0}.links{gap:14px}.wordmark{font-size:0;gap:0}h1{font-size:clamp(46px,12vw,64px)}.position{font-size:21px}.lead{font-size:16px}.panel,.toolbar,.readout{padding:16px 13px}.readout{display:flex;align-items:stretch}.scale{margin-top:7px}.toolbar{font-size:13px;gap:4px}.toolbar label{font-size:13px;max-width:75%}.reset{padding:5px 0}.field{width:30px;margin:0 1px;height:38px}td:last-child{width:98px}td,th{font-size:12px}thead th{font-size:11px}th:first-child{max-width:83px}td{letter-spacing:.04em}.info{gap:6px}.lab{padding-top:26px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+<a class="wordmark" href="#about"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="2" width="8" height="26" rx="4" fill="#14544e"/><rect x="11" y="9" width="8" height="19" rx="4" fill="#419689"/><circle cx="26" cy="6" r="4" fill="#bf5d3d"/><rect x="22" y="13" width="8" height="15" rx="4" fill="#14544e"/></svg>Junjie Wang</a>
+<div class="links"><a href="#lab">Interactive demo</a><a href="https://github.com/Willamjie">GitHub ↗</a></div>
+</nav></header>
+<main>
+<section id="about" class="intro" aria-labelledby="name">
+<div>
+<h1 id="name">Junjie Wang</h1>
+<p class="position">Independent Researcher</p>
+<p class="bio">I study how to evaluate conversational AI. My research asks when a small amount of human review is enough to tell whether a new language model judge makes better decisions.</p>
+<a class="email" href="mailto:jjwangqqw@gmail.com">jjwangqqw@gmail.com</a>
+</div>
+<svg class="art" viewBox="0 0 400 254" fill="none" aria-hidden="true">
+<defs>
+<pattern id="dots" width="16" height="16" x="4" y="0" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#b6c9c0"/></pattern>
+<path id="sweep" d="M12 200 C132 200 187 56 388 56"/>
+<path id="cross" d="M12 56 C188 56 246 200 388 200"/>
+</defs>
+<rect width="400" height="254" fill="url(#dots)"/>
+<g stroke="#247a70" stroke-width="1.35"><use href="#sweep" y="-24" opacity=".3"/><use href="#sweep" y="-16" opacity=".5"/><use href="#sweep" y="-8" opacity=".7"/><use href="#sweep" stroke-width="2.7"/><use href="#sweep" y="8" opacity=".7"/><use href="#sweep" y="16" opacity=".5"/><use href="#sweep" y="24" opacity=".3"/></g>
+<g stroke="#c36849" stroke-width="1.2"><use href="#cross" y="-12" opacity=".5"/><use href="#cross" stroke-width="2.5"/><use href="#cross" y="12" opacity=".5"/></g>
+<g stroke="#faf9f5" stroke-width="3"><circle cx="12" cy="200" r="7" fill="#007265"/><circle cx="388" cy="56" r="7" fill="#007265"/><circle cx="12" cy="56" r="7" fill="#b6522f"/><circle cx="388" cy="200" r="7" fill="#b6522f"/></g>
+</svg>
+</section>
+<section class="lab" id="lab" aria-labelledby="title">
+<div class="eyebrow">Interactive demo</div>
+<h2 id="title">Judge Review Lab</h2>
+<p class="lead">Two judges scored the same four fictional library answers. How many more answers could the new judge get right? Change the human reviews to see when the evidence is enough.</p>
+<noscript>Enable JavaScript for the demo, or run judge_bounds.py from the project repository.</noscript>
+<div class="board">
+<div class="toolbar"><label><input id="budget" type="checkbox" checked> Allow one incorrect review</label><button type="button" class="reset" id="reset">Reset demo</button></div>
+<div class="panes">
+<div class="panel">
+<h3>Human review</h3>
+<p class="small">Each triple covers fulfillment, factuality and tool use, in that order. Click a review digit to cycle through pass (1), fail (0) and unknown (?).</p>
+<table aria-label="Synthetic library examples">
+<thead><tr><th scope="col">Question topic</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Review</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="readout" aria-live="polite" aria-atomic="true">
+<div class="resulthead">Decision <span id="verdict"></span></div>
+<div><div id="range"></div><div class="small">Net change in exact matches</div></div>
+<div class="scale" aria-hidden="true" id="scale"><div id="band"></div></div>
+<p id="why"></p>
+</div>
+</div>
+</div>
+<div class="info"><span>Four invented examples · Runs entirely in your browser</span><a href="https://github.com/Willamjie/judge-review-lab">View code and tests ↗</a></div>
+<details><summary>How is the range calculated?</summary>
+<p>One exact match means that a judge agrees with the reviewer on all three fields of an answer. A match for the new judge alone contributes +1, a match for the old judge alone contributes −1, and all other outcomes contribute 0.</p>
+<p>The demo tries every possible way to fill in the missing labels and reports the smallest and largest change. Allowing one incorrect review lets any one answer have a different reference on any or all of its fields. This single allowance applies across the four answers.</p>
+<p>A positive lower endpoint favors the new judge. A negative upper endpoint favors the old one. If the range includes zero, these reviews cannot establish a strict winner. The endpoints describe only these examples and make no prediction about future answers.</p>
+</details>
+</section>
+</main>
+<footer><div><span>Junjie Wang · Independent Researcher</span><a href="#about">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const examples = [
+  ['Shelf location','011','111','111'],
+  ['Original language','101','111','111'],
+  ['Library branch','111','110','110'],
+  ['E-book edition','011','111','1?1']
+];
+const triples = Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0'));
+function compare(rows, errors) {
+  const intervals = rows.map(([,old,updated,review])=>{
+    const compatible = triples.filter(bits=>[...review].every((v,i)=>v==='?' || v===bits[i]));
+    const diff = bits=>Number(updated===bits)-Number(old===bits);
+    const changes = compatible.map(diff);
+    return [Math.min(...changes),Math.max(...changes),old===updated?0:1];
+  });
+  let lo=0,hi=0,drop=0,rise=0;
+  for(const [a,b,span] of intervals){
+    lo+=a; hi+=b;
+    drop=Math.max(drop,a+span);
+    rise=Math.max(rise,span-b);
+  }
+  return errors ? [lo-drop,hi+rise] : [lo,hi];
+}
+const get=id=>document.getElementById(id);
+const signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+let current;
+const fields=['fulfillment','factuality','tool use'];
+const meaning={'1':'pass','0':'fail','?':'unknown'};
+function update() {
+  const [lo,hi]=compare(current,get('budget').checked);
+  const state=lo>0?'adopt':hi<0?'retain':'defer';
+  get('range').textContent=lo===hi?signed(lo):signed(lo)+' to '+signed(hi);
+  get('verdict').dataset.state=state;
+  get('verdict').textContent={adopt:'Favor new',retain:'Favor old',defer:'Defer'}[state];
+  get('why').textContent={
+    adopt:'The new judge wins under every allowed review outcome.',
+    retain:'The old judge wins under every allowed review outcome.',
+    defer:lo===hi?'The judges tie on exact matches under every allowed review outcome.':'The evidence leaves no guaranteed winner. Check the unknown fields or revisit disputed reviews.'
+  }[state];
+  get('band').style.left=((lo+4)*12.5)+'%';
+  get('band').style.width=((hi-lo)*12.5)+'%';
+}
+function init() {
+  current=examples.map(row=>row.slice());
+  get('budget').checked=true;
+  get('rows').replaceChildren();
+  current.forEach(row=>{
+    const tr=get('rows').insertRow();
+    const th=document.createElement('th'); th.scope='row'; th.textContent=row[0]; tr.append(th);
+    tr.insertCell().textContent=row[1]; tr.insertCell().textContent=row[2];
+    const cell=tr.insertCell();
+    fields.forEach((field,i)=>{
+      const btn=document.createElement('button'); btn.className='field'; btn.type='button';
+      function sync(){
+        const bit=row[3][i];
+        btn.textContent=bit; btn.dataset.bit=bit;
+        btn.title=row[0]+' · '+field+' · '+meaning[bit];
+        btn.setAttribute('aria-label',btn.title+'. Change review');
+      }
+      btn.onclick=()=>{
+        const next={'1':'0','0':'?','?':'1'}[row[3][i]];
+        row[3]=row[3].slice(0,i)+next+row[3].slice(i+1);
+        sync(); update();
+      };
+      sync(); cell.append(btn);
+    });
+  });
+  update();
+}
+for(let i=-4;i<=4;i++){
+  const tick=document.createElement('div'); tick.className='tick'; tick.style.left=((i+4)*12.5)+'%';
+  const text=document.createElement('span'); text.textContent=signed(i); tick.append(text);
+  get('scale').insertBefore(tick,get('band'));
+}
+get('budget').onchange=update;
+get('reset').onclick=init;
+init();
+</script>
+</body>
+</html>
