@@ -1,6 +1,6 @@
 # Judge Review Lab
 
-**[Junjie Wang](https://github.com/Willamjie)** · Independent Researcher · [jjwangqqw@gmail.com](mailto:jjwangqqw@gmail.com)
+**[Junjie Wang](https://github.com/Willamjie)** · Algorithm Expert, Large Language Model Applications at Dingdong Maicai (Dingdong Fresh) · [jjwangqqw@gmail.com](mailto:jjwangqqw@gmail.com)
 
 I study how to evaluate conversational AI when human review is limited. This small interactive experiment asks when replacing a language model judge would improve agreement with reviewers.
 
